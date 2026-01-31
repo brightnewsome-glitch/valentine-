@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Esther</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #8b0000, #2b0000);
+  color: white;
+  font-family: 'Playfair Display', serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+#question {
+  font-size: 22px;
+  font-family: 'Montserrat', sans-serif;
+  opacity: 0;
+  margin-bottom: 40px;
+}
+
+.buttons {
+  position: relative;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 16px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  margin: 0 15px;
+  transition: all 0.3s ease;
+}
+
+#yes {
+  background: white;
+  color: #8b0000;
+}
+
+#yes:hover {
+  transform: scale(1.05);
+}
+
+#no {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.5);
+  position: absolute;
+}
+
+#hint {
+  margin-top: 30px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  color: #ffd6d6;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.fade {
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255,255,255,0.2);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Esther</h1>
+  <div id="question"></div>
+
+  <div class="buttons">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+
+  <div id="hint">Almost there 😊</div>
+</div>
+
+<script>
+const text = "Will you be my Valentine?";
+let index = 0;
+const question = document.getElementById("question");
+
+function typeText() {
+  if (index < text.length) {
+    question.textContent += text.charAt(index);
+    index++;
+    setTimeout(typeText, 80);
+  }
+}
+setTimeout(() => {
+  question.classList.add("fade");
+  typeText();
+}, 500);
+
+// NO button logic
+let attempts = 0;
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseenter", () => {
+  attempts++;
+
+  const x = Math.random() * 160 - 80;
+  const y = Math.random() * 80 - 40;
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+  if (attempts === 3) {
+    document.getElementById("hint").style.opacity = 1;
+  }
+});
+
+// YES final scene
+document.getElementById("yes").addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div class="container fade">
+      <h1>❤️</h1>
+      <h1>You chose love</h1>
+      <p style="font-family:Montserrat; font-size:18px;">
+        Happy Valentine’s, Esther.
+      </p>
+    </div>
+  `;
+});
+
+// hearts generator
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 6 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
